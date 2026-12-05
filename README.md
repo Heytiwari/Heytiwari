@@ -31,10 +31,30 @@
 ## Tech Stack
 
 [![My Skills](https://skillicons.dev/icons?i=html,css,js,react,nodejs,express,mongodb,bootstrap,tailwind,vscode)](https://skillicons.dev)
-<h2 align="left">🐍 Grid Snake Animation</h2>
+<!-- <h2 align="left">🐍 Grid Snake Animation</h2>
 <div align="center">
   <img src="https://github.com/Heytiwari/Heytiwari/blob/main/grid-snake.svg" alt="snake">
-</div>
+</div> -->
+
+<h2 align="center">🐍 GitHub Contribution Snake</h2>
+
+<p align="center">
+  <picture>
+    <source
+      media="(prefers-color-scheme: dark)"
+      srcset="https://raw.githubusercontent.com/Heytiwari/Heytiwari/output/github-contribution-grid-snake-dark.svg"
+    />
+    <source
+      media="(prefers-color-scheme: light)"
+      srcset="https://raw.githubusercontent.com/Heytiwari/Heytiwari/output/github-contribution-grid-snake.svg"
+    />
+    <img
+      alt="GitHub Contribution Snake"
+      src="https://raw.githubusercontent.com/Heytiwari/Heytiwari/output/github-contribution-grid-snake.svg"
+    />
+  </picture>
+</p>
+
 
 <br>
 <h2 align="left">📊 Gɪᴛʜᴜʙ Sᴛᴀᴛs 📊</h2>
