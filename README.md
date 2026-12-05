@@ -36,7 +36,7 @@
   <img src="https://github.com/Heytiwari/Heytiwari/blob/main/grid-snake.svg" alt="snake">
 </div> -->
 
-<h2 align="center">🐍 GitHub Contribution Snake</h2>
+<h2>🐍 GitHub Contribution Snake</h2>
 
 <p align="center">
   <picture>
