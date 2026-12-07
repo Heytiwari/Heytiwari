@@ -1,26 +1,35 @@
 
-name: Update Main GitHub Snake
+name: Generate GitHub Contribution Snake
 
 on:
-  push:
+  repository_dispatch:
+    types: [update-snake]
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: "0 0 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  update-snake:
-    if: github.repository != 'Heytiwari/Heytiwari'
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Trigger Snake Update
+      - name: Generate Snake Animation
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: Heytiwari
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push Snake to Output Branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
         env:
-          SNAKE_TOKEN: ${{ secrets.SNAKE_TOKEN }}
-        run: |
-          curl --fail-with-body --silent --show-error \
-            --request POST \
-            --url https://api.github.com/repos/Heytiwari/Heytiwari/dispatches \
-            --header "Accept: application/vnd.github+json" \
-            --header "Authorization: Bearer $SNAKE_TOKEN" \
-            --header "X-GitHub-Api-Version: 2022-11-28" \
-            --data '{"event_type":"update-snake"}'
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
