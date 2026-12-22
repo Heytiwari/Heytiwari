@@ -1,0 +1,155 @@
+{
+  "username": "Heytiwari",
+  "headerName": "RAJAN",
+  "role": "Aspiring Frontend & IT Developer building responsive web layouts and C/JS programs",
+  "location": "Saran, Bihar, India",
+  "photoPath": "profile/data/avatar.png",
+  "fallbackPhotoPath": "profile/avatar.png",
+  "about": [
+    {
+      "message": "feat: building interactive JavaScript console utilities & web layouts",
+      "date": "2026-10-14",
+      "head": true
+    },
+    {
+      "message": "chore: practicing C programming labs in MotherOfCode with GCC & VS Code",
+      "date": "2026-10-09",
+      "head": false
+    },
+    {
+      "message": "ship: Dezven portfolio, coffee & milkshake shop & Red & White layouts",
+      "date": "2026-10-02",
+      "head": false
+    },
+    {
+      "message": "init: started coding journey with HTML, CSS, C and IT roadmap",
+      "date": "2026-02-17",
+      "head": false
+    }
+  ],
+  "stack": [
+    "C",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Bootstrap",
+    "Git",
+    "GitHub",
+    "VS Code",
+    "GCC"
+  ],
+  "projects": [
+    {
+      "name": "MotherOfCode",
+      "url": "https://github.com/Heytiwari/MotherOfCode",
+      "description": "Structured C programming lab assignments built and compiled with GCC in VS Code.",
+      "language": "C",
+      "tags": [
+        "C",
+        "GCC",
+        "VS Code"
+      ]
+    },
+    {
+      "name": "JS-Console-Apps",
+      "url": "https://github.com/Heytiwari",
+      "description": "Interactive JavaScript utilities: calculator, XOR swap, salary, marks & temp converter.",
+      "language": "JavaScript",
+      "tags": [
+        "JavaScript",
+        "CLI",
+        "Logic"
+      ]
+    },
+    {
+      "name": "Dezven-Portfolio",
+      "url": "https://github.com/Heytiwari",
+      "description": "Responsive HTML5 and CSS3 portfolio webpage layout built from reference design.",
+      "language": "HTML",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "Portfolio"
+      ]
+    },
+    {
+      "name": "Coffee-Milkshake-Shop",
+      "url": "https://github.com/Heytiwari",
+      "description": "Responsive coffee & milkshake shop webpage using HTML5, CSS3 and media queries.",
+      "language": "CSS",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "Responsive"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/",
+      "icon": "instagram"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Heytiwari",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:your-email@example.com",
+      "icon": "gmail"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "squares": [
+        "#F1E2DD",
+        "#F7C6BF",
+        "#F08A80",
+        "#E1141A",
+        "#9A0B10"
+      ],
+      "face": [
+        "#F1E2DD",
+        "#FAD4CE",
+        "#F5A89E",
+        "#EC6B61",
+        "#E1141A",
+        "#B50D12",
+        "#6E060A"
+      ]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "squares": [
+        "#24100F",
+        "#5A0D12",
+        "#9A1218",
+        "#E1141A",
+        "#FF5A5E"
+      ],
+      "face": [
+        "#24100F",
+        "#3D0A0E",
+        "#630E13",
+        "#9A1218",
+        "#D9161C",
+        "#F04A4E",
+        "#FF9A9C"
+      ]
+    }
+  }
+}

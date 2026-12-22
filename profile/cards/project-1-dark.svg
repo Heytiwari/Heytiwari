@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="198" viewBox="0 0 630 198" role="img">
+  <style>
+    .bg { fill: #140A0B; stroke: #2E1A1C; stroke-width: 2; }
+    .txt { fill: #FBF3EC; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { fill: #A98F8B; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 8% { opacity: 0.15; transform: scale(0.7); } 28%, 88% { opacity: 1; transform: scale(1); } }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 12s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="628" height="196" rx="12"/>
+  <text class="txt" x="32" y="54" font-size="22" font-weight="700">MotherOfCode</text><text class="muted" x="598" y="52" font-size="14" text-anchor="end">● C</text><text class="muted" x="32" y="100" font-size="15">Structured C programming lab assignments built and compile</text><text class="muted" x="32" y="124" font-size="15">d with GCC in VS Code.</text><text class="muted" x="32" y="168" font-size="13">#C</text> <text class="muted" x="142" y="168" font-size="13">#GCC</text> <text class="muted" x="252" y="168" font-size="13">#VS Code</text>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="290" viewBox="0 0 1280 290" role="img">
+  <style>
+    .bg { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 2; }
+    .txt { fill: #1E0B0C; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { fill: #7A5E5A; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 8% { opacity: 0.15; transform: scale(0.7); } 28%, 88% { opacity: 1; transform: scale(1); } }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 12s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
+  </style>
+  <rect class="bg" x="1" y="1" width="1278" height="288" rx="12"/>
+  <text class="muted" x="36" y="42" font-size="15" font-weight="700">■ about  git log --graph</text><line x1="43" y1="74" x2="43" y2="240" stroke="#F08A80" stroke-width="3"/><rect class="sq" x="36" y="72" width="14" height="14" rx="3" fill="#9A0B10" style="animation-delay:0.00s"/>
+<text class="muted" x="64" y="84" font-size="16">b52dab5</text>
+<text class="txt" x="150" y="84" font-size="17">feat: building interactive JavaScript console utilities &amp; web layouts (HEAD -&gt; main)</text>
+<text class="muted" x="1244" y="84" font-size="15" text-anchor="end">2026-10-14</text>
+<rect class="sq" x="36" y="124" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:0.18s"/>
+<text class="muted" x="64" y="136" font-size="16">4cccc4f</text>
+<text class="txt" x="150" y="136" font-size="17">chore: practicing C programming labs in MotherOfCode with GCC &amp; VS Code</text>
+<text class="muted" x="1244" y="136" font-size="15" text-anchor="end">2026-10-09</text>
+<rect class="sq" x="36" y="176" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:0.36s"/>
+<text class="muted" x="64" y="188" font-size="16">22dd7de</text>
+<text class="txt" x="150" y="188" font-size="17">ship: Dezven portfolio, coffee &amp; milkshake shop &amp; Red &amp; White layouts</text>
+<text class="muted" x="1244" y="188" font-size="15" text-anchor="end">2026-10-02</text>
+<rect class="sq" x="36" y="228" width="14" height="14" rx="3" fill="#E1141A" style="animation-delay:0.54s"/>
+<text class="muted" x="64" y="240" font-size="16">d2f3d22</text>
+<text class="txt" x="150" y="240" font-size="17">init: started coding journey with HTML, CSS, C and IT roadmap</text>
+<text class="muted" x="1244" y="240" font-size="15" text-anchor="end">2026-02-17</text>
+</svg>
