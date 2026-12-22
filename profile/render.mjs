@@ -43,6 +43,8 @@ const shortHash = (t) =>
 
 const FACE_SIZE = 72;
 
+const FACE_SIZE = 72;
+
 async function loadFaceGrid() {
   const candidates = [
     "profile/data/avatar.png",
@@ -87,18 +89,15 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Face aur hair ke dono side ka extra glow hatao
-        if (r < 42 && (c < 20 || c > 51)) {
+        // 1. Face ke dono side ka extra glow hatao
+        if (r < 35 && (c < 20 || c > 51)) {
           val = 0;
         }
-        // 2. Gardan (neck/collar ke upar) ke dono side ka extra dark-red halo hatao
-        if (r >= 35 && r <= 47 && (c < 23 || c > 48) && val <= 2) {
+        // 2. Gardan (neck) ke dono side wala glow/hair-look hatao
+        if (r >= 35 && r <= 47 && (c < 23 || c > 48)) {
           val = 0;
         }
-        // 3. Bottom-right corner ka chhota star watermark hatao
-        if (r >= 58 && c >= 58) {
-          val = 0;
-        }
+        // 3. Shoulders/coat (r > 47) untouched — poora coat safe!
 
         if (val > 0) nonZero++;
         row.push(val);
