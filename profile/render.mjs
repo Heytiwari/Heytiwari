@@ -41,7 +41,7 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
-const FACE_SIZE = 72; // Isse image_d29c9e wala sharp face aur coat wapas aayega
+const FACE_SIZE = 72;
 
 async function loadFaceGrid() {
   const candidates = [
@@ -79,7 +79,7 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 25) val = 0;       // pure black background empty, dark coat safe
+        if (lum < 25) val = 0;
         else if (lum < 60) val = 1;
         else if (lum < 100) val = 2;
         else if (lum < 140) val = 3;
@@ -87,12 +87,16 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 72x72 grid: Sirf face ke aaju-baju wala extra glow hatao (coat untouched)
+        // 1. Face aur hair ke dono side ka extra glow hatao
         if (r < 42 && (c < 20 || c > 51)) {
           val = 0;
         }
-        // Face ke paas ke bahut halke dark-red noise pixels bhi hatao
-        if (r < 44 && (c < 23 || c > 48) && val <= 1) {
+        // 2. Gardan (neck/collar ke upar) ke dono side ka extra dark-red halo hatao
+        if (r >= 35 && r <= 47 && (c < 23 || c > 48) && val <= 2) {
+          val = 0;
+        }
+        // 3. Bottom-right corner ka chhota star watermark hatao
+        if (r >= 58 && c >= 58) {
           val = 0;
         }
 
