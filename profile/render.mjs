@@ -30,55 +30,43 @@ async function loadFaceGrid() {
   for (const p of candidates) {
     try { await fs.access(p); found = p; break; } catch {}
   }
-  if (!found) {
-    return Array.from({ length: 40 }, () => Array(40).fill(0));
-  }
+  if (!found) return Array.from({ length: 40 }, () => Array(40).fill(0));
 
-  // Face par tight zoom + contrast boost
   const raw = await sharp(found)
     .resize(40, 40, { fit: 'cover', position: 'north' })
-    .normalise()
     .removeAlpha()
     .raw()
     .toBuffer();
-
-  // Top-left / top-right corner se background color sample karo
-  const corners = [
-    0, 39 * 3, 2 * 40 * 3, (2 * 40 + 39) * 3
-  ];
-  const bgR = corners.reduce((s, i) => s + raw[i], 0) / corners.length;
-  const bgG = corners.reduce((s, i) => s + raw[i + 1], 0) / corners.length;
-  const bgB = corners.reduce((s, i) => s + raw[i + 2], 0) / corners.length;
 
   const grid = [];
   for (let r = 0; r < 40; r++) {
     const row = [];
     for (let c = 0; c < 40; c++) {
       const i = (r * 40 + c) * 3;
-      const dr = raw[i] - bgR;
-      const dg = raw[i + 1] - bgG;
-      const db = raw[i + 2] - bgB;
-      const dist = Math.hypot(dr, dg, db);
-
-      // Agar pixel background se match kare to empty square (0)
-      if (dist < 42 && (r < 30 || c < 8 || c > 31)) {
-        row.push(0);
-        continue;
-      }
-
       const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
-      // Clear 6-shade mapping
-      if (lum > 215) row.push(6);
-      else if (lum > 180) row.push(5);
-      else if (lum > 140) row.push(4);
-      else if (lum > 100) row.push(3);
-      else if (lum > 60) row.push(2);
-      else row.push(1);
+
+      // Black/dark background & coat edges ko empty (0) rakho
+      if (lum < 28) {
+        row.push(0);
+      } else if (lum < 65) {
+        row.push(1);
+      } else if (lum < 105) {
+        row.push(2);
+      } else if (lum < 145) {
+        row.push(3);
+      } else if (lum < 185) {
+        row.push(4);
+      } else if (lum < 220) {
+        row.push(5);
+      } else {
+        row.push(6);
+      }
     }
     grid.push(row);
   }
   return grid;
 }
+
 
 
 const faceGrid = await loadFaceGrid();
