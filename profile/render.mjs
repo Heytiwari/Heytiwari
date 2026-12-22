@@ -137,14 +137,19 @@ function wrapSvg(width, height, theme, inner) {
     .bg { fill: ${c.card}; stroke: ${c.border}; stroke-width: 2; }
     .txt { fill: ${c.text}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .muted { fill: ${c.muted}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(0.96); } }
-    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 6s infinite ease-in-out; }
+    @keyframes popIn {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      10% { opacity: 0.35; transform: scale(0.78); }
+      30%, 88% { opacity: 1; transform: scale(1); }
+    }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 10s infinite ease-in-out; }
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="12"/>
   ${inner}
 </svg>`;
 }
+
 
 const FONT5X7 = {
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
