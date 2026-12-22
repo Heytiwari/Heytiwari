@@ -55,7 +55,7 @@ async function loadFaceGrid() {
       await fs.access(p);
       found = p;
       break;
-    } catch { }
+    } catch {}
   }
   console.log("FACE_PHOTO_FOUND:", found);
   if (!found) {
@@ -79,8 +79,7 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 25)
-          val = 0; // pure black background empty, dark coat safe
+        if (lum < 25) val = 0;       // pure black background empty, dark coat safe
         else if (lum < 60) val = 1;
         else if (lum < 100) val = 2;
         else if (lum < 140) val = 3;
@@ -88,7 +87,7 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // Face ke aaju-baju ka extra glow hatao
+        // 72x72 grid: Sirf face ke aaju-baju wala extra glow hatao (coat untouched)
         if (r < 42 && (c < 20 || c > 51)) {
           val = 0;
         }
@@ -96,11 +95,6 @@ async function loadFaceGrid() {
         if (r < 44 && (c < 23 || c > 48) && val <= 1) {
           val = 0;
         }
-        // Gardan ke dono side sirf halka glow/noise (val <= 1) hatao — pattern bilkul safe rahega
-        if (r >= 34 && r <= 47 && (c < 25 || c > 46) && val <= 1) {
-          val = 0;
-        }
-
 
         if (val > 0) nonZero++;
         row.push(val);
@@ -115,6 +109,7 @@ async function loadFaceGrid() {
     return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
   }
 }
+
 
 const faceGrid = await loadFaceGrid();
 
@@ -158,6 +153,7 @@ function wrapSvg(width, height, theme, inner) {
   ${inner}
 </svg>`;
 }
+
 
 const FONT5X7 = {
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
@@ -204,7 +200,7 @@ function renderHeader(theme) {
     420,
     theme,
     cells.join("") +
-    `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
+      `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
   );
 }
 
