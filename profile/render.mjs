@@ -41,50 +41,65 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
-const FACE_SIZE = 72; // 40 ki jagah 72 -> almost double sharp!
+const FACE_SIZE = 48; // Sweet spot: crisp & clean face
 
 async function loadFaceGrid() {
-  const candidates = ['profile/data/avatar.png', config.photoPath, config.fallbackPhotoPath].filter(Boolean);
+  const candidates = [
+    "profile/data/avatar.png",
+    config.photoPath,
+    config.fallbackPhotoPath,
+  ].filter(Boolean);
   let found = null;
   for (const p of candidates) {
-    try { await fs.access(p); found = p; break; } catch { }
+    try {
+      await fs.access(p);
+      found = p;
+      break;
+    } catch {}
   }
-  console.log('FACE_PHOTO_FOUND:', found);
-  if (!found) return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
+  console.log("FACE_PHOTO_FOUND:", found);
+  if (!found)
+    return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
 
-  const raw = await sharp(found)
-    .resize(FACE_SIZE, FACE_SIZE, { fit: 'cover', position: 'north' })
-    .sharpen()
-    .removeAlpha()
-    .raw()
-    .toBuffer();
+  try {
+    const raw = await sharp(found)
+      .resize(FACE_SIZE, FACE_SIZE, { fit: "cover", position: "north" })
+      .modulate({ brightness: 1.15 })
+      .sharpen()
+      .removeAlpha()
+      .raw()
+      .toBuffer();
 
-  let nonZero = 0;
-  const grid = [];
-  for (let r = 0; r < FACE_SIZE; r++) {
-    const row = [];
-    for (let c = 0; c < FACE_SIZE; c++) {
-      const i = (r * FACE_SIZE + c) * 3;
-      const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
+    let nonZero = 0;
+    const grid = [];
+    for (let r = 0; r < FACE_SIZE; r++) {
+      const row = [];
+      for (let c = 0; c < FACE_SIZE; c++) {
+        const i = (r * FACE_SIZE + c) * 3;
+        const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
-      let val = 0;
-      if (lum < 25) val = 0;       // pure black background empty
-      else if (lum < 60) val = 1;
-      else if (lum < 100) val = 2;
-      else if (lum < 140) val = 3;
-      else if (lum < 180) val = 4;
-      else if (lum < 215) val = 5;
-      else val = 6;
+        let val = 0;
+        if (lum < 30)
+          val = 0; // pure black background empty
+        else if (lum < 65) val = 1;
+        else if (lum < 105) val = 2;
+        else if (lum < 145) val = 3;
+        else if (lum < 185) val = 4;
+        else if (lum < 220) val = 5;
+        else val = 6;
 
-      if (val > 0) nonZero++;
-      row.push(val);
+        if (val > 0) nonZero++;
+        row.push(val);
+      }
+      grid.push(row);
     }
-    grid.push(row);
+    console.log("FACE_NON_ZERO_PIXELS:", nonZero);
+    return grid;
+  } catch (err) {
+    console.error("FACE_LOAD_ERROR:", err);
+    return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
   }
-  console.log('FACE_NON_ZERO_PIXELS:', nonZero);
-  return grid;
 }
-
 
 const faceGrid = await loadFaceGrid();
 
@@ -116,8 +131,8 @@ function wrapSvg(width, height, theme, inner) {
     .bg { fill: ${c.card}; stroke: ${c.border}; stroke-width: 2; }
     .txt { fill: ${c.text}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .muted { fill: ${c.muted}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 8% { opacity: 0.15; transform: scale(0.7); } 28%, 88% { opacity: 1; transform: scale(1); } }
-    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 12s infinite ease-in-out; }
+    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(0.96); } }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 6s infinite ease-in-out; }
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="12"/>
@@ -138,13 +153,15 @@ function renderHeader(theme) {
     sq = c.squares,
     face = c.face,
     cells = [];
-  const step = 360 / FACE_SIZE; // 5px per square
-  const box = step - 0.8;       // 4.2px square with clean gap
+  const step = 360 / FACE_SIZE;
+  const box = step - 0.9;
   for (let r = 0; r < FACE_SIZE; r++) {
     for (let col = 0; col < FACE_SIZE; col++) {
       const val = faceGrid[r][col];
-      if (val === 0) continue; // background ko bilkul empty chhod do
-      cells.push(`<rect class="sq" x="${(36 + col * step).toFixed(1)}" y="${(30 + r * step).toFixed(1)}" width="${box.toFixed(1)}" height="${box.toFixed(1)}" rx="1" fill="${face[val]}" style="animation-delay:${(r * 0.012 + col * 0.008).toFixed(2)}s"/>`);
+      if (val === 0) continue; // background empty
+      cells.push(
+        `<rect class="sq" x="${(36 + col * step).toFixed(1)}" y="${(30 + r * step).toFixed(1)}" width="${box.toFixed(1)}" height="${box.toFixed(1)}" rx="1.2" fill="${face[val]}" style="animation-delay:${(r * 0.015 + col * 0.01).toFixed(2)}s"/>`,
+      );
     }
   }
 
@@ -168,7 +185,7 @@ function renderHeader(theme) {
     420,
     theme,
     cells.join("") +
-    `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
+      `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
   );
 }
 
