@@ -25,7 +25,7 @@ const escapeXml = (s) => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt
 const shortHash = (t) => crypto.createHash('sha1').update(t).digest('hex').slice(0, 7);
 
 async function loadFaceGrid() {
-  const candidates = [config.photoPath, config.fallbackPhotoPath].filter(Boolean);
+  const candidates = ['profile/data/avatar.png', config.photoPath, config.fallbackPhotoPath].filter(Boolean);
   let found = null;
   for (const p of candidates) {
     try { await fs.access(p); found = p; break; } catch {}
