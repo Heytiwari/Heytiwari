@@ -41,45 +41,39 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
+const FACE_SIZE = 72; // 40 ki jagah 72 -> almost double sharp!
+
 async function loadFaceGrid() {
-  const candidates = [
-    "profile/data/avatar.png",
-    config.photoPath,
-    config.fallbackPhotoPath,
-  ].filter(Boolean);
+  const candidates = ['profile/data/avatar.png', config.photoPath, config.fallbackPhotoPath].filter(Boolean);
   let found = null;
   for (const p of candidates) {
-    try {
-      await fs.access(p);
-      found = p;
-      break;
-    } catch {}
+    try { await fs.access(p); found = p; break; } catch { }
   }
-  console.log("FACE_PHOTO_FOUND:", found);
-  if (!found) return Array.from({ length: 40 }, () => Array(40).fill(0));
+  console.log('FACE_PHOTO_FOUND:', found);
+  if (!found) return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
 
   const raw = await sharp(found)
-    .resize(40, 40, { fit: "cover", position: "north" })
+    .resize(FACE_SIZE, FACE_SIZE, { fit: 'cover', position: 'north' })
+    .sharpen()
     .removeAlpha()
     .raw()
     .toBuffer();
 
   let nonZero = 0;
   const grid = [];
-  for (let r = 0; r < 40; r++) {
+  for (let r = 0; r < FACE_SIZE; r++) {
     const row = [];
-    for (let c = 0; c < 40; c++) {
-      const i = (r * 40 + c) * 3;
+    for (let c = 0; c < FACE_SIZE; c++) {
+      const i = (r * FACE_SIZE + c) * 3;
       const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
       let val = 0;
-      // Black/dark background & coat edges ko empty (0) rakho
-      if (lum < 32) val = 0;
-      else if (lum < 68) val = 1;
-      else if (lum < 108) val = 2;
-      else if (lum < 148) val = 3;
-      else if (lum < 188) val = 4;
-      else if (lum < 222) val = 5;
+      if (lum < 25) val = 0;       // pure black background empty
+      else if (lum < 60) val = 1;
+      else if (lum < 100) val = 2;
+      else if (lum < 140) val = 3;
+      else if (lum < 180) val = 4;
+      else if (lum < 215) val = 5;
       else val = 6;
 
       if (val > 0) nonZero++;
@@ -87,9 +81,10 @@ async function loadFaceGrid() {
     }
     grid.push(row);
   }
-  console.log("FACE_NON_ZERO_PIXELS:", nonZero);
+  console.log('FACE_NON_ZERO_PIXELS:', nonZero);
   return grid;
 }
+
 
 const faceGrid = await loadFaceGrid();
 
@@ -143,13 +138,16 @@ function renderHeader(theme) {
     sq = c.squares,
     face = c.face,
     cells = [];
-  for (let r = 0; r < 40; r++) {
-    for (let col = 0; col < 40; col++) {
-      cells.push(
-        `<rect class="sq" x="${36 + col * 9}" y="${30 + r * 9}" width="8" height="8" rx="2" fill="${face[faceGrid[r][col]]}" style="animation-delay:${(r * 0.02 + col * 0.015).toFixed(2)}s"/>`,
-      );
+  const step = 360 / FACE_SIZE; // 5px per square
+  const box = step - 0.8;       // 4.2px square with clean gap
+  for (let r = 0; r < FACE_SIZE; r++) {
+    for (let col = 0; col < FACE_SIZE; col++) {
+      const val = faceGrid[r][col];
+      if (val === 0) continue; // background ko bilkul empty chhod do
+      cells.push(`<rect class="sq" x="${(36 + col * step).toFixed(1)}" y="${(30 + r * step).toFixed(1)}" width="${box.toFixed(1)}" height="${box.toFixed(1)}" rx="1" fill="${face[val]}" style="animation-delay:${(r * 0.012 + col * 0.008).toFixed(2)}s"/>`);
     }
   }
+
   config.headerName
     .toUpperCase()
     .slice(0, 8)
@@ -170,7 +168,7 @@ function renderHeader(theme) {
     420,
     theme,
     cells.join("") +
-      `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
+    `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
   );
 }
 
