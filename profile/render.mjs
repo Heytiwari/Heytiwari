@@ -43,8 +43,6 @@ const shortHash = (t) =>
 
 const FACE_SIZE = 72;
 
-const FACE_SIZE = 72;
-
 async function loadFaceGrid() {
   const candidates = [
     "profile/data/avatar.png",
