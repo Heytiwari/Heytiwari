@@ -64,6 +64,7 @@ async function loadFaceGrid() {
     }
     grid.push(row);
   }
+  console.log('FACE_NON_ZERO_PIXELS:', nonZero);
   return grid;
 }
 
