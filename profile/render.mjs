@@ -31,32 +31,55 @@ async function loadFaceGrid() {
     try { await fs.access(p); found = p; break; } catch {}
   }
   if (!found) {
-    const grid = [];
-    for (let r = 0; r < 40; r++) {
-      const row = [];
-      for (let c = 0; c < 40; c++) {
-        const dx = (c - 19.5) / 14.0, dy = (r - 17.5) / 15.0, dist = Math.hypot(dx, dy);
-        if (r > 28 && Math.abs(c - 19.5) < (r - 18) * 1.1) row.push((r + c) % 2 === 0 ? 4 : 5);
-        else if (dist < 0.72) row.push(Math.max(1, Math.min(6, Math.floor(6 - dist * 5))));
-        else row.push(0);
-      }
-      grid.push(row);
-    }
-    return grid;
+    return Array.from({ length: 40 }, () => Array(40).fill(0));
   }
-  const raw = await sharp(found).resize(40, 40, { fit: 'cover', position: 'attention' }).removeAlpha().raw().toBuffer();
+
+  // Face par tight zoom + contrast boost
+  const raw = await sharp(found)
+    .resize(40, 40, { fit: 'cover', position: 'north' })
+    .normalise()
+    .removeAlpha()
+    .raw()
+    .toBuffer();
+
+  // Top-left / top-right corner se background color sample karo
+  const corners = [
+    0, 39 * 3, 2 * 40 * 3, (2 * 40 + 39) * 3
+  ];
+  const bgR = corners.reduce((s, i) => s + raw[i], 0) / corners.length;
+  const bgG = corners.reduce((s, i) => s + raw[i + 1], 0) / corners.length;
+  const bgB = corners.reduce((s, i) => s + raw[i + 2], 0) / corners.length;
+
   const grid = [];
   for (let r = 0; r < 40; r++) {
     const row = [];
     for (let c = 0; c < 40; c++) {
       const i = (r * 40 + c) * 3;
+      const dr = raw[i] - bgR;
+      const dg = raw[i + 1] - bgG;
+      const db = raw[i + 2] - bgB;
+      const dist = Math.hypot(dr, dg, db);
+
+      // Agar pixel background se match kare to empty square (0)
+      if (dist < 42 && (r < 30 || c < 8 || c > 31)) {
+        row.push(0);
+        continue;
+      }
+
       const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
-      row.push(lum > 235 ? 0 : lum > 200 ? 1 : lum > 165 ? 2 : lum > 130 ? 3 : lum > 95 ? 4 : lum > 55 ? 5 : 6);
+      // Clear 6-shade mapping
+      if (lum > 215) row.push(6);
+      else if (lum > 180) row.push(5);
+      else if (lum > 140) row.push(4);
+      else if (lum > 100) row.push(3);
+      else if (lum > 60) row.push(2);
+      else row.push(1);
     }
     grid.push(row);
   }
   return grid;
 }
+
 
 const faceGrid = await loadFaceGrid();
 
