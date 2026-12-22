@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="78" viewBox="0 0 1280 78" role="img">
   <style>
     .bg { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 2; }
-    .txt { fill: #1E0B0C; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .muted { fill: #7A5E5A; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .txt { fill: #1E0B0C; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { fill: #7A5E5A; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 8% { opacity: 0.15; transform: scale(0.7); } 28%, 88% { opacity: 1; transform: scale(1); } }
     .sq { transform-box: fill-box; transform-origin: center; animation: popIn 12s infinite ease-in-out; }
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }

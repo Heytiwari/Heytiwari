@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="630" height="198" viewBox="0 0 630 198" role="img">
   <style>
     .bg { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 2; }
-    .txt { fill: #1E0B0C; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .muted { fill: #7A5E5A; font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .txt { fill: #1E0B0C; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .muted { fill: #7A5E5A; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 8% { opacity: 0.15; transform: scale(0.7); } 28%, 88% { opacity: 1; transform: scale(1); } }
     .sq { transform-box: fill-box; transform-origin: center; animation: popIn 12s infinite ease-in-out; }
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="628" height="196" rx="12"/>
-  <text class="txt" x="32" y="54" font-size="22" font-weight="700">Coffee-Milkshake-Shop</text><text class="muted" x="598" y="52" font-size="14" text-anchor="end">● CSS</text><text class="muted" x="32" y="100" font-size="15">Responsive coffee &amp; milkshake shop webpage using HTML5, CS</text><text class="muted" x="32" y="124" font-size="15">S3 and media queries.</text><text class="muted" x="32" y="168" font-size="13">#HTML5</text> <text class="muted" x="142" y="168" font-size="13">#CSS3</text> <text class="muted" x="252" y="168" font-size="13">#Responsive</text>
+  <text class="txt" x="32" y="54" font-size="22" font-weight="700">Coffee-Milkshake-Shop</text><text class="muted" x="598" y="52" font-size="14" text-anchor="end">● CSS</text><text class="muted" x="32" y="100" font-size="15">Responsive coffee &amp; milkshake shop webpage using HTML5, CS</text><text class="muted" x="32" y="124" font-size="15">S3 and media queries.</text><text class="muted" x="32" y="168" font-size="13">#HTML5</text><text class="muted" x="142" y="168" font-size="13">#CSS3</text><text class="muted" x="252" y="168" font-size="13">#Responsive</text>
 </svg>
