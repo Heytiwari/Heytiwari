@@ -79,13 +79,13 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 58)
-          val = 0; // extra dark background, halo aur outer noise cleanly gayab!
-        else if (lum < 85) val = 1;
-        else if (lum < 118) val = 2;
-        else if (lum < 152) val = 3;
+        if (lum < 30)
+          val = 0; // pure black background empty
+        else if (lum < 65) val = 1;
+        else if (lum < 105) val = 2;
+        else if (lum < 145) val = 3;
         else if (lum < 185) val = 4;
-        else if (lum < 218) val = 5;
+        else if (lum < 220) val = 5;
         else val = 6;
 
         if (val > 0) nonZero++;
