@@ -41,7 +41,7 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
-const FACE_SIZE = 48; // Sweet spot: crisp & clean face
+const FACE_SIZE = 72; // Isse image_d29c9e wala sharp face aur coat wapas aayega
 
 async function loadFaceGrid() {
   const candidates = [
@@ -65,7 +65,6 @@ async function loadFaceGrid() {
   try {
     const raw = await sharp(found)
       .resize(FACE_SIZE, FACE_SIZE, { fit: "cover", position: "north" })
-      .modulate({ brightness: 1.15 })
       .sharpen()
       .removeAlpha()
       .raw()
@@ -80,24 +79,29 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 30) val = 0;
-        else if (lum < 65) val = 1;
-        else if (lum < 105) val = 2;
-        else if (lum < 145) val = 3;
-        else if (lum < 185) val = 4;
-        else if (lum < 220) val = 5;
+        if (lum < 25)
+          val = 0; // pure black background empty, dark coat safe
+        else if (lum < 60) val = 1;
+        else if (lum < 100) val = 2;
+        else if (lum < 140) val = 3;
+        else if (lum < 180) val = 4;
+        else if (lum < 215) val = 5;
         else val = 6;
 
-        // Sirf face ke dono side wala extra halo/glow hatao (coat/shoulders untouched)
-        if (r < 28 && (c < 14 || c > 33)) {
+        // 72x72 grid: Sirf face ke aaju-baju wala extra glow hatao (coat untouched)
+        if (r < 42 && (c < 20 || c > 51)) {
+          val = 0;
+        }
+        // Face ke paas ke bahut halke dark-red noise pixels bhi hatao
+        if (r < 44 && (c < 23 || c > 48) && val <= 1) {
           val = 0;
         }
 
         if (val > 0) nonZero++;
         row.push(val);
-      } // inner 'c' loop close
+      }
       grid.push(row);
-    } // outer 'r' loop close
+    }
 
     console.log("FACE_NON_ZERO_PIXELS:", nonZero);
     return grid;
@@ -149,7 +153,6 @@ function wrapSvg(width, height, theme, inner) {
   ${inner}
 </svg>`;
 }
-
 
 const FONT5X7 = {
   R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
