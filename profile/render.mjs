@@ -79,23 +79,23 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 15) val = 0;       // Sirf pure black background gayab hoga
-        else if (lum < 45) val = 1;  // Dark coat ke shoulders & edges pure bachenge
-        else if (lum < 85) val = 2;
-        else if (lum < 130) val = 3;
-        else if (lum < 175) val = 4;
+        if (lum < 25) val = 0;
+        else if (lum < 60) val = 1;
+        else if (lum < 100) val = 2;
+        else if (lum < 140) val = 3;
+        else if (lum < 180) val = 4;
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Face ke side (sirf baal ke bahar)
-        if (r < 35 && (c < 18 || c > 53)) {
+        // 1. Face ke dono side ka extra glow hatao
+        if (r < 35 && (c < 20 || c > 51)) {
           val = 0;
         }
-        // 2. Gardan ke dono side (jaw se shoulder tak ka soft mask)
-        if (r >= 35 && r <= 46 && (c < 22 || c > 49) && val <= 1) {
+        // 2. Gardan (neck) ke dono side wala glow/hair-look hatao
+        if (r >= 35 && r <= 47 && (c < 23 || c > 48)) {
           val = 0;
         }
-        // 3. Coat/shoulders (r > 46) untouched — poora DP wala coat shape safe!
+        // 3. Shoulders/coat (r > 47) untouched — poora coat safe!
 
         if (val > 0) nonZero++;
         row.push(val);
@@ -110,6 +110,8 @@ async function loadFaceGrid() {
     return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
   }
 }
+
+
 
 const faceGrid = await loadFaceGrid();
 
