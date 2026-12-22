@@ -96,6 +96,10 @@ async function loadFaceGrid() {
         if (r < 44 && (c < 23 || c > 48) && val <= 1) {
           val = 0;
         }
+        // Gardan ke dono side ka extra glow/hair-look hatao
+        if (r >= 34 && r <= 47 && (c < 25 || c > 46)) {
+          val = 0;
+        }
 
         if (val > 0) nonZero++;
         row.push(val);
