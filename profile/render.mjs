@@ -41,6 +41,7 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
+
 const FACE_SIZE = 72;
 
 async function loadFaceGrid() {
@@ -49,7 +50,9 @@ async function loadFaceGrid() {
     config.photoPath,
     config.fallbackPhotoPath,
   ].filter(Boolean);
+
   let found = null;
+
   for (const p of candidates) {
     try {
       await fs.access(p);
@@ -57,14 +60,21 @@ async function loadFaceGrid() {
       break;
     } catch {}
   }
+
   console.log("FACE_PHOTO_FOUND:", found);
+
   if (!found) {
-    return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
+    return Array.from(
+      { length: FACE_SIZE },
+      () => Array(FACE_SIZE).fill(0)
+    );
   }
 
   try {
     const raw = await sharp(found)
-      .resize(FACE_SIZE, FACE_SIZE, { fit: "cover", position: "north" })
+      .resize(FACE_SIZE, FACE_SIZE, {
+        fit: "fill",
+      })
       .sharpen()
       .removeAlpha()
       .raw()
@@ -72,13 +82,20 @@ async function loadFaceGrid() {
 
     let nonZero = 0;
     const grid = [];
+
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
+
       for (let c = 0; c < FACE_SIZE; c++) {
         const i = (r * FACE_SIZE + c) * 3;
-        const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
+
+        const lum =
+          0.299 * raw[i] +
+          0.587 * raw[i + 1] +
+          0.114 * raw[i + 2];
 
         let val = 0;
+
         if (lum < 25) val = 0;
         else if (lum < 60) val = 1;
         else if (lum < 100) val = 2;
@@ -87,30 +104,31 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Face ke dono side ka extra glow hatao
-        if (r < 35 && (c < 20 || c > 51)) {
-          val = 0;
-        }
-        // 2. Gardan (neck) ke dono side wala glow/hair-look hatao
-        if (r >= 35 && r <= 47 && (c < 23 || c > 48)) {
-          val = 0;
-        }
-        // 3. Shoulders/coat (r > 47) untouched — poora coat safe!
+        // No manual face or neck cutting.
+        // Original photo shape remains intact.
 
         if (val > 0) nonZero++;
+
         row.push(val);
       }
+
       grid.push(row);
     }
 
     console.log("FACE_NON_ZERO_PIXELS:", nonZero);
+    console.log("FACE_GRID_SIZE:", grid.length, grid[0].length);
+
     return grid;
+
   } catch (err) {
     console.error("FACE_LOAD_ERROR:", err);
-    return Array.from({ length: FACE_SIZE }, () => Array(FACE_SIZE).fill(0));
+
+    return Array.from(
+      { length: FACE_SIZE },
+      () => Array(FACE_SIZE).fill(0)
+    );
   }
 }
-
 
 
 const faceGrid = await loadFaceGrid();
