@@ -3,8 +3,12 @@
     .bg { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 2; }
     .txt { fill: #1E0B0C; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .muted { fill: #7A5E5A; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-    @keyframes popIn { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.85; transform: scale(0.96); } }
-    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 6s infinite ease-in-out; }
+    @keyframes popIn {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      10% { opacity: 0.35; transform: scale(0.78); }
+      30%, 88% { opacity: 1; transform: scale(1); }
+    }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 10s infinite ease-in-out; }
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="1278" height="60" rx="12"/>
