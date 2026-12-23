@@ -110,12 +110,12 @@ async function loadFaceGrid() {
   }
 }
 
-
-
-
 const faceGrid = await loadFaceGrid();
 
 function getIconSvg(name, color, size = 24) {
+  if (name.toLowerCase() === "vs code") {
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="M17.583 2.133L9.45 9.575 4.35 5.69 2.5 6.917v10.166l1.85 1.227 5.1-3.885 8.133 7.442 3.917-1.883V4.016l-3.917-1.883zm.084 14.308L11.75 12l5.917-4.441v8.882z"/></svg>`;
+  }
   const map = {
     c: "siC",
     html5: "siHtml5",
@@ -124,7 +124,6 @@ function getIconSvg(name, color, size = 24) {
     bootstrap: "siBootstrap",
     git: "siGit",
     github: "siGithub",
-    "vs code": "siVisualstudiocode",
     gcc: "siGnu",
     instagram: "siInstagram",
     linkedin: "siLinkedin",
@@ -135,6 +134,7 @@ function getIconSvg(name, color, size = 24) {
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="${icon.path}"/></svg>`;
   return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
 }
+
 
 function wrapSvg(width, height, theme, inner) {
   const c = config.colors[theme];
