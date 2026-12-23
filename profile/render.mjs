@@ -69,7 +69,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-    let nonZero = 0;
+        let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -78,30 +78,30 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 15) val = 0;       // sirf pure black background remove hoga
-        else if (lum < 45) val = 1;  // dark coat ke edges aur shoulders pure bachenge
+        if (lum < 15) val = 0;
+        else if (lum < 45) val = 1;
         else if (lum < 85) val = 2;
         else if (lum < 130) val = 3;
         else if (lum < 175) val = 4;
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Hair/face ke bahar ka extra glow hatao (oval-friendly width)
-        if (r < 34 && (c < 18 || c > 53)) {
+        // 1. Sir aur baal ke upar/side ka dark-red box 100% gayab karo
+        if (r < 46 && (c < 20 || c > 51)) {
           val = 0;
         }
-        // 2. Gardan (neck) ke dono side ka glow hatao, bina straight box-cut ke
-        if (r >= 34 && r <= 46 && (c < 22 || c > 49) && val <= 2) {
+        // 2. Sir aur gardan ke paas ke dark background glow (lum < 45) ko hatao
+        //    (coat r >= 46 par bilkul safe rahega!)
+        if (r < 46 && val === 1) {
           val = 0;
         }
-        // 3. Shoulders/coat (r > 46) ko bilkul touch nahi kiya — poora DP jaisa coat safe!
+        // 3. Shoulders/coat (r >= 46) untouched — poora DP wala coat shape safe!
 
         if (val > 0) nonZero++;
         row.push(val);
       }
       grid.push(row);
     }
-
     console.log("FACE_NON_ZERO_PIXELS:", nonZero);
     return grid;
   } catch (err) {
