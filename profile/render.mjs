@@ -148,6 +148,37 @@ const faceGrid = await loadFaceGrid();
 //   return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
 // }
 
+function getIconSvg(name, color, size = 24) {
+  const map = {
+    c: "siC",
+    html: "siHtml5",
+    html5: "siHtml5",
+    css: "siCss3",
+    css3: "siCss3",
+    js: "siJavascript",
+    javascript: "siJavascript",
+    react: "siReact",
+    nodejs: "siNodedotjs",
+    "node.js": "siNodedotjs",
+    express: "siExpress",
+    mongodb: "siMongodb",
+    bootstrap: "siBootstrap",
+    tailwind: "siTailwindcss",
+    "tailwind css": "siTailwindcss",
+    git: "siGit",
+    github: "siGithub",
+    vscode: "siVisualstudiocode",
+    "vs code": "siVisualstudiocode",
+    gcc: "siGnu",
+    instagram: "siInstagram",
+    linkedin: "siLinkedin",
+    gmail: "siGmail",
+  };
+  const icon = map[name.toLowerCase()] ? si[map[name.toLowerCase()]] : null;
+  if (icon && icon.path)
+    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="${icon.path}"/></svg>`;
+  return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
+}
 
 
 function wrapSvg(width, height, theme, inner) {
