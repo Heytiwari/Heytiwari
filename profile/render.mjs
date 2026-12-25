@@ -127,26 +127,43 @@ async function loadFaceGrid() {
 
 const faceGrid = await loadFaceGrid();
 
-function getIconSvg(name, color, size = 24) {
-  const map = {
-    c: "siC",
-    html5: "siHtml5",
-    css3: "siCss3",
-    javascript: "siJavascript",
-    bootstrap: "siBootstrap",
-    git: "siGit",
-    github: "siGithub",
-    "vs code": "siVisualstudiocode",
-    gcc: "siGnu",
-    instagram: "siInstagram",
-    linkedin: "siLinkedin",
-    gmail: "siGmail",
-  };
-  const icon = map[name.toLowerCase()] ? si[map[name.toLowerCase()]] : null;
-  if (icon && icon.path)
-    return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="${icon.path}"/></svg>`;
-  return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
-}
+// function getIconSvg(name, color, size = 24) {
+//   const map = {
+//     c: "siC",
+//     html5: "siHtml5",
+//     css3: "siCss3",
+//     javascript: "siJavascript",
+//     bootstrap: "siBootstrap",
+//     git: "siGit",
+//     github: "siGithub",
+//     "vs code": "siVisualstudiocode",
+//     gcc: "siGnu",
+//     instagram: "siInstagram",
+//     linkedin: "siLinkedin",
+//     gmail: "siGmail",
+//   };
+//   const icon = map[name.toLowerCase()] ? si[map[name.toLowerCase()]] : null;
+//   if (icon && icon.path)
+//     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="${icon.path}"/></svg>`;
+//   return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
+// }
+
+const skills = [
+  "html",
+  "css",
+  "js",
+  "react",
+  "nodejs",
+  "express",
+  "mongodb",
+  "bootstrap",
+  "tailwind",
+  "vscode"
+];
+
+const skillsImage = `https://skillicons.dev/icons?i=${skills.join(",")}`;
+
+console.log(skillsImage);
 
 function wrapSvg(width, height, theme, inner) {
   const c = config.colors[theme];
