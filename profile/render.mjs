@@ -70,7 +70,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-    let nonZero = 0;
+        let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -79,33 +79,32 @@ async function loadFaceGrid() {
         const lum = 0.299 * raw[i] + 0.587 * raw[i + 1] + 0.114 * raw[i + 2];
 
         let val = 0;
-        if (lum < 15) val = 0;
-        else if (lum < 45) val = 1;
-        else if (lum < 85) val = 2;
+        if (lum < 25) val = 0;
+        else if (lum < 55) val = 1;
+        else if (lum < 90) val = 2;
         else if (lum < 130) val = 3;
         else if (lum < 175) val = 4;
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Sirf face/hair ke bahar ka background/halo hatao (r < 37)
+        // 1. Face & hair (r < 37): oval ke bahar sab 0
         if (r < 37) {
           const dx = (c - 35.5) / 14.5;
           const dy = (r - 22) / 21;
-          if (dx * dx + dy * dy > 1.0) {
-            val = 0;
-          } else if (val === 1) {
+          if (dx * dx + dy * dy > 1.0 || val === 1) {
             val = 0;
           }
         }
 
-        // 2. Gardan/collar ke side mein (r 37–43) sirf neck area rakho
-        if (r >= 37 && r < 44 && (c < 22 || c > 49)) {
-          val = 0;
+        // 2. Gardan/collar (r 37–44): tight neck cutout, extra dots hatao
+        if (r >= 37 && r < 45) {
+          if (c < 26 || c > 45 || val <= 1) {
+            val = 0;
+          }
         }
 
-        // 3. Body/shoulders (r >= 44): photo ka ASLI shape rehne do!
-        //    Koi triangle nahi, koi fake fill nahi — sirf left/right edges clean
-        if (r >= 44 && (c < 4 || c > FACE_SIZE - 5)) {
+        // 3. Body/shoulders (r >= 45): natural photo shape + side ke extra dark pixels hatao
+        if (r >= 45 && (c < 8 || c > FACE_SIZE - 9)) {
           val = 0;
         }
 
