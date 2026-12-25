@@ -70,7 +70,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-    let nonZero = 0;
+        let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -87,7 +87,7 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Gardan ke upar (sirf face & hair: r < 37) ka halo clean karo
+        // 1. Sirf face/hair ke bahar ka background/halo hatao (r < 37)
         if (r < 37) {
           const dx = (c - 35.5) / 14.5;
           const dy = (r - 22) / 21;
@@ -98,16 +98,15 @@ async function loadFaceGrid() {
           }
         }
 
-        // 2. Collar (r >= 37) aur coat/shoulders (r >= 46) mein blank gaps fill karo
-        if (r >= 37 && r < 46 && c >= 20 && c <= 51 && val === 0) {
-          val = 1;
+        // 2. Gardan/collar ke side mein (r 37–43) sirf neck area rakho
+        if (r >= 37 && r < 44 && (c < 22 || c > 49)) {
+          val = 0;
         }
-        if (r >= 46 && r < FACE_SIZE) {
-          const minCol = Math.max(0, Math.round(16 - (r - 46) * 0.95));
-          const maxCol = Math.min(FACE_SIZE - 1, Math.round(55 + (r - 46) * 0.95));
-          if (c >= minCol && c <= maxCol && val === 0) {
-            val = 1;
-          }
+
+        // 3. Body/shoulders (r >= 44): photo ka ASLI shape rehne do!
+        //    Koi triangle nahi, koi fake fill nahi — sirf left/right edges clean
+        if (r >= 44 && (c < 4 || c > FACE_SIZE - 5)) {
+          val = 0;
         }
 
         if (val > 0) nonZero++;
