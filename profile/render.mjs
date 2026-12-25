@@ -142,19 +142,12 @@ function wrapSvg(width, height, theme, inner) {
     .txt { fill: ${c.text}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     .muted { fill: ${c.muted}; font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
     @keyframes popIn {
-      0%, 5% { opacity: 0; transform: scale(0.05); }
-      12% { opacity: 1; transform: scale(1.12); }
-      16%, 80% { opacity: 1; transform: scale(1); }
-      90%, 100% { opacity: 0; transform: scale(0.05); }
+      0%, 100% { opacity: 1; transform: scale(1); }
+      10% { opacity: 0.35; transform: scale(0.78); }
+      30%, 88% { opacity: 1; transform: scale(1); }
     }
-    .sq {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: popIn 8s infinite cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .sq { animation: none !important; opacity: 1 !important; transform: none !important; }
-    }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popIn 10s infinite ease-in-out; }
+    @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="12"/>
   ${inner}
