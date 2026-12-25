@@ -70,7 +70,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-    let nonZero = 0;
+        let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -87,7 +87,7 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Gardan ke upar (sirf face & hair: r < 37) ka halo clean karo
+        // 1. Face & hair (r < 37): oval shape ke bahar sab 0
         if (r < 37) {
           const dx = (c - 35.5) / 14.5;
           const dy = (r - 22) / 21;
@@ -98,15 +98,29 @@ async function loadFaceGrid() {
           }
         }
 
-        // 2. Collar (r >= 37) aur coat/shoulders (r >= 46) mein blank gaps fill karo
-        if (r >= 37 && r < 46 && c >= 20 && c <= 51 && val === 0) {
-          val = 1;
+        // 2. Gardan/collar (r 37–44): sirf gardan+collar wala patla area rakho
+        //    (isase kandhon ke upar wala box/cape poori tarah gayab ho jayega!)
+        if (r >= 37 && r < 45) {
+          if (c < 23 || c > 48) {
+            val = 0;
+          }
         }
-        if (r >= 46 && r < FACE_SIZE) {
-          const minCol = Math.max(0, Math.round(16 - (r - 46) * 0.95));
-          const maxCol = Math.min(FACE_SIZE - 1, Math.round(55 + (r - 46) * 0.95));
-          if (c >= minCol && c <= maxCol && val === 0) {
-            val = 1;
+
+        // 3. Shoulders & coat (r >= 45): natural slanting shoulder shape
+        //    (body ke bahar ek bhi extra pixel nahi!)
+        if (r >= 45 && r < FACE_SIZE) {
+          const minCol = Math.max(0, Math.round(23 - (r - 45) * 1.15));
+          const maxCol = Math.min(FACE_SIZE - 1, Math.round(48 + (r - 45) * 1.15));
+          if (c < minCol || c > maxCol) {
+            val = 0;
+          } else if (val === 0) {
+            val = 1; // coat ke andar ke chhote gaps fill karo
+          }
+
+          // 4. Body aur hand/baju ke beech halka sa clean gap (r >= 55)
+          //    Left seam (c=15/16) aur right seam (c=55/56) par 1-pixel gap
+          if (r >= 55 && (c === 15 || c === 56)) {
+            val = 0;
           }
         }
 
