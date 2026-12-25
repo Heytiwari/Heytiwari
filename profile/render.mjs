@@ -148,25 +148,6 @@ const faceGrid = await loadFaceGrid();
 //   return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
 // }
 
-const techStack = [
-  { id: "html", name: "HTML5" },
-  { id: "css", name: "CSS3" },
-  { id: "js", name: "JavaScript" },
-  { id: "react", name: "React" },
-  { id: "nodejs", name: "Node.js" },
-  { id: "express", name: "Express" },
-  { id: "mongodb", name: "MongoDB" },
-  { id: "bootstrap", name: "Bootstrap" },
-  { id: "tailwind", name: "Tailwind" },
-  { id: "vscode", name: "VS Code" },
-];
-
-const stackHtml = `<p align="center"><strong>■ Tech Stack</strong></p>\n<table align="center" cellspacing="0" cellpadding="6">\n  <tr>\n${techStack
-  .map(
-    (t) =>
-      `    <td align="center"><img src="https://skillicons.dev/icons?i=${t.id}" width="48" height="48" alt="${t.name}" /><br /><sub><b>${t.name}</b></sub></td>`,
-  )
-  .join("\n")}\n  </tr>\n</table>`;
 
 
 function wrapSvg(width, height, theme, inner) {
