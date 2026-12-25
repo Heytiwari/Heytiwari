@@ -70,7 +70,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-    let nonZero = 0;
+        let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -87,7 +87,7 @@ async function loadFaceGrid() {
         else if (lum < 215) val = 5;
         else val = 6;
 
-        // 1. Face & hair (r < 37): oval ke bahar sab 0
+        // 1. Face & hair (r < 37)
         if (r < 37) {
           const dx = (c - 35.5) / 14.5;
           const dy = (r - 22) / 21;
@@ -96,23 +96,21 @@ async function loadFaceGrid() {
           }
         }
 
-        // 2. Gardan/collar (r 37–44): tight neck cutout, extra dots hatao
+        // 2. Gardan/collar (r 37–44)
         if (r >= 37 && r < 45) {
           if (c < 26 || c > 45 || val <= 1) {
             val = 0;
           }
         }
 
-        // 3. Body/shoulders (r >= 45): sirf coat ka shape clean/natural karo
+        // 3. Body/shoulders (r >= 45): natural coat shape + bottom corner taper
         if (r >= 45) {
-          // Shoulders (r 45–52) par halka rounded curve, fir neeche straight coat sides
           let minCol = 8;
           let maxCol = FACE_SIZE - 9;
           if (r < 50) {
             minCol = 14 - (r - 45);
             maxCol = FACE_SIZE - 15 + (r - 45);
           }
-          // Neeche ke corners (r >= 64) par halka taper taaki box jaisa na lage
           if (r >= 64) {
             minCol += Math.round((r - 63) * 0.8);
             maxCol -= Math.round((r - 63) * 0.8);
@@ -121,6 +119,9 @@ async function loadFaceGrid() {
             val = 0;
           }
         }
+
+        if (val > 0) nonZero++;
+        row.push(val);
       }
       grid.push(row);
     }
