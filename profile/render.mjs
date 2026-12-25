@@ -103,17 +103,23 @@ async function loadFaceGrid() {
           }
         }
 
-        // 3. Body/shoulders (r >= 45): natural coat shape + bottom corner taper
+                // 3. Body/shoulders (r >= 45): sirf coat ka natural shape
         if (r >= 45) {
-          let minCol = 8;
-          let maxCol = FACE_SIZE - 9;
-          if (r < 50) {
-            minCol = 14 - (r - 45);
-            maxCol = FACE_SIZE - 15 + (r - 45);
-          }
-          if (r >= 64) {
-            minCol += Math.round((r - 63) * 0.8);
-            maxCol -= Math.round((r - 63) * 0.8);
+          let minCol, maxCol;
+          if (r < 54) {
+            // Smooth shoulder slope (gardan se kandhe tak)
+            const t = (r - 45) / 8; // 0 to 1
+            minCol = Math.round(24 - t * 14);
+            maxCol = Math.round(47 + t * 14);
+          } else if (r < 63) {
+            // Natural coat sides
+            minCol = 10;
+            maxCol = FACE_SIZE - 11;
+          } else {
+            // Bottom corners par halka taper
+            const t = r - 63;
+            minCol = 10 + Math.round(t * 0.7);
+            maxCol = FACE_SIZE - 11 - Math.round(t * 0.7);
           }
           if (c < minCol || c > maxCol) {
             val = 0;
