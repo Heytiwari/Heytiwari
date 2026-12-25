@@ -70,7 +70,7 @@ async function loadFaceGrid() {
       .raw()
       .toBuffer();
 
-        let nonZero = 0;
+    let nonZero = 0;
     const grid = [];
     for (let r = 0; r < FACE_SIZE; r++) {
       const row = [];
@@ -102,27 +102,19 @@ async function loadFaceGrid() {
             val = 0;
           }
         }
-
-                // 3. Body/shoulders (r >= 45): sirf coat ka natural shape
+        // 3. Body/shoulders (r >= 45): natural coat shape + bottom straight & filled
         if (r >= 45) {
-          let minCol, maxCol;
+          let minCol = 8;
+          let maxCol = FACE_SIZE - 9;
           if (r < 54) {
-            // Smooth shoulder slope (gardan se kandhe tak)
-            const t = (r - 45) / 8; // 0 to 1
-            minCol = Math.round(24 - t * 14);
-            maxCol = Math.round(47 + t * 14);
-          } else if (r < 63) {
-            // Natural coat sides
-            minCol = 10;
-            maxCol = FACE_SIZE - 11;
-          } else {
-            // Bottom corners par halka taper
-            const t = r - 63;
-            minCol = 10 + Math.round(t * 0.7);
-            maxCol = FACE_SIZE - 11 - Math.round(t * 0.7);
+            const t = (r - 45) / 8;
+            minCol = Math.round(24 - t * 16);
+            maxCol = Math.round(47 + t * 16);
           }
           if (c < minCol || c > maxCol) {
             val = 0;
+          } else if (val === 0) {
+            val = 1; // Coat ke andar ya bottom mein jo dark/kata hua gap hai usko fill karega
           }
         }
 
