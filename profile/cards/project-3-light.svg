@@ -12,5 +12,5 @@
     @media (prefers-reduced-motion: reduce) { .sq { animation: none !important; opacity: 1 !important; transform: none !important; } }
   </style>
   <rect class="bg" x="1" y="1" width="628" height="196" rx="12"/>
-  <text class="txt" x="32" y="54" font-size="22" font-weight="700">Dezven-Portfolio</text><text class="muted" x="598" y="52" font-size="14" text-anchor="end">● HTML</text><text class="muted" x="32" y="100" font-size="15">Responsive HTML5 and CSS3 portfolio webpage layout built f</text><text class="muted" x="32" y="124" font-size="15">rom reference design.</text><text class="muted" x="32" y="168" font-size="13">#HTML5</text><text class="muted" x="142" y="168" font-size="13">#CSS3</text><text class="muted" x="252" y="168" font-size="13">#Portfolio</text>
+  <text class="txt" x="32" y="54" font-size="22" font-weight="700">Aria</text><text class="muted" x="598" y="52" font-size="14" text-anchor="end">● HTML</text><text class="muted" x="32" y="100" font-size="15">Responsive HTML5 and CSS3 portfolio webpage layout built f</text><text class="muted" x="32" y="124" font-size="15">rom reference design.</text><text class="muted" x="32" y="168" font-size="13">#HTML5</text><text class="muted" x="142" y="168" font-size="13">#CSS3</text><text class="muted" x="252" y="168" font-size="13">#Bootstrap</text>
 </svg>
