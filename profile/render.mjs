@@ -41,6 +41,7 @@ const escapeXml = (s) =>
 const shortHash = (t) =>
   crypto.createHash("sha1").update(t).digest("hex").slice(0, 7);
 
+
 const FACE_SIZE = 72;
 
 async function loadFaceGrid() {
@@ -55,7 +56,7 @@ async function loadFaceGrid() {
       await fs.access(p);
       found = p;
       break;
-    } catch { }
+    } catch {}
   }
   console.log("FACE_PHOTO_FOUND:", found);
   if (!found) {
@@ -132,7 +133,6 @@ async function loadFaceGrid() {
   }
 }
 
-
 const faceGrid = await loadFaceGrid();
 
 function getIconSvg(name, color, size = 24) {
@@ -155,7 +155,6 @@ function getIconSvg(name, color, size = 24) {
     return `<svg viewBox="0 0 24 24" width="${size}" height="${size}"><path fill="${color}" d="${icon.path}"/></svg>`;
   return `<rect width="${size}" height="${size}" rx="5" fill="${color}" opacity="0.25"/>`;
 }
-
 
 function wrapSvg(width, height, theme, inner) {
   const c = config.colors[theme];
@@ -222,7 +221,7 @@ function renderHeader(theme) {
     420,
     theme,
     cells.join("") +
-    `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
+      `<text class="txt" x="440" y="295" font-size="21" font-weight="700">${escapeXml(config.role.slice(0, 64))}</text><text class="txt" x="440" y="325" font-size="21" font-weight="700">${escapeXml(config.role.slice(64))}</text><text class="muted" x="440" y="365" font-size="17">⌖ ${escapeXml(config.location)}  •  @${escapeXml(config.username)}</text>`,
   );
 }
 

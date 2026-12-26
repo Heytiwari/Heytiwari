@@ -1,28 +1,28 @@
 {
   "username": "Heytiwari",
   "headerName": "RAJAN",
-  "role": "Aspiring Frontend & IT Developer building responsive web layouts and C/JS programs",
+  "role": "Frontend Developer, Aspiring Full Stack Devloper & IT Developer building responsive web layouts and C/JS programs",
   "location": "Saran, Bihar, India",
   "photoPath": "profile/data/avatar.png",
   "fallbackPhotoPath": "profile/avatar.png",
   "about": [
     {
-      "message": "feat: building interactive JavaScript console utilities & web layouts",
+      "message": "feat: building JS-Console-Apps & responsive web layouts",
       "date": "2026-10-14",
       "head": true
     },
     {
-      "message": "chore: practicing C programming labs in MotherOfCode with GCC & VS Code",
+      "message": "chore: practicing C programming labs in MotherOfCode (GCC)",
       "date": "2026-10-09",
       "head": false
     },
     {
-      "message": "ship: Dezven portfolio, coffee & milkshake shop & Red & White layouts",
+      "message": "feat: built Coffee-Milkshake-Shop & multiple responsive UI projects",
       "date": "2026-10-02",
       "head": false
     },
     {
-      "message": "init: started coding journey with HTML, CSS, C and IT roadmap",
+      "message": "init: started coding journey with HTML, CSS & C fundamentals",
       "date": "2026-02-17",
       "head": false
     }
@@ -51,8 +51,8 @@
       ]
     },
     {
-      "name": "JS-Console-Apps",
-      "url": "https://github.com/Heytiwari",
+      "name": "ScriptStorm",
+      "url": "https://github.com/Heytiwari/ScriptStorm",
       "description": "Interactive JavaScript utilities: calculator, XOR swap, salary, marks & temp converter.",
       "language": "JavaScript",
       "tags": [
@@ -62,19 +62,19 @@
       ]
     },
     {
-      "name": "Dezven-Portfolio",
-      "url": "https://github.com/Heytiwari",
+      "name": "Aria",
+      "url": "https://github.com/Heytiwari/Aria",
       "description": "Responsive HTML5 and CSS3 portfolio webpage layout built from reference design.",
       "language": "HTML",
       "tags": [
         "HTML5",
         "CSS3",
-        "Portfolio"
+        "Bootstrap"
       ]
     },
     {
       "name": "Coffee-Milkshake-Shop",
-      "url": "https://github.com/Heytiwari",
+      "url": "https://github.com/Heytiwari/cofty-solutions",
       "description": "Responsive coffee & milkshake shop webpage using HTML5, CSS3 and media queries.",
       "language": "CSS",
       "tags": [
@@ -102,7 +102,7 @@
     },
     {
       "label": "Email",
-      "url": "mailto:your-email@example.com",
+      "url": "mailto:hellotiwari94@gmail.com",
       "icon": "gmail"
     }
   ],
