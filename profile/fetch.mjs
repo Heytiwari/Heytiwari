@@ -1,16 +1,18 @@
-import fs from 'node:fs/promises';
-import path from 'node:path';
+import fs from "node:fs/promises";
+import path from "node:path";
 
-const configPath = path.resolve('profile/config.json');
-const outDir = path.resolve('profile/data');
-const outPath = path.join(outDir, 'github.json');
-const avatarOut = path.join(outDir, 'avatar.png');
+const configPath = path.resolve("profile/config.json");
+const outDir = path.resolve("profile/data");
+const outPath = path.join(outDir, "github.json");
+const avatarOut = path.join(outDir, "avatar.png");
 
-const config = JSON.parse(await fs.readFile(configPath, 'utf8'));
+const config = JSON.parse(await fs.readFile(configPath, "utf8"));
 const token = process.env.GITHUB_TOKEN;
 
 if (!token) {
-  console.log('No GITHUB_TOKEN provided. Skipping live fetch; render.mjs will use sample data.');
+  console.log(
+    "No GITHUB_TOKEN provided. Skipping live fetch; render.mjs will use sample data.",
+  );
   process.exit(0);
 }
 
@@ -19,8 +21,8 @@ query($login: String!) {
   user(login: $login) {
     avatarUrl(size: 400)
     followers { totalCount }
-    repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
-      totalCount
+    repositories(first: 100, ownerAffiliations: OWNER) {
+    totalCount
       nodes {
         stargazerCount
         languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
@@ -41,14 +43,14 @@ query($login: String!) {
 }
 `;
 
-const res = await fetch('https://api.github.com/graphql', {
-  method: 'POST',
+const res = await fetch("https://api.github.com/graphql", {
+  method: "POST",
   headers: {
-    'Authorization': `bearer ${token}`,
-    'Content-Type': 'application/json',
-    'User-Agent': 'heytiwari-profile-cards'
+    Authorization: `bearer ${token}`,
+    "Content-Type": "application/json",
+    "User-Agent": "heytiwari-profile-cards",
   },
-  body: JSON.stringify({ query, variables: { login: config.username } })
+  body: JSON.stringify({ query, variables: { login: config.username } }),
 });
 
 if (!res.ok) {
@@ -58,7 +60,7 @@ if (!res.ok) {
 
 const json = await res.json();
 if (json.errors) {
-  console.error('GraphQL errors:', json.errors);
+  console.error("GraphQL errors:", json.errors);
   process.exit(1);
 }
 
@@ -70,7 +72,7 @@ if (u.avatarUrl) {
   if (avatarRes.ok) {
     const buf = Buffer.from(await avatarRes.arrayBuffer());
     await fs.writeFile(avatarOut, buf);
-    console.log('Downloaded GitHub DP to profile/data/avatar.png');
+    console.log("Downloaded GitHub DP to profile/data/avatar.png");
   }
 }
 
@@ -79,8 +81,14 @@ let stars = 0;
 for (const repo of u.repositories.nodes) {
   stars += repo.stargazerCount;
   for (const edge of repo.languages.edges) {
-    const prev = langMap.get(edge.node.name) || { size: 0, color: edge.node.color || '#E1141A' };
-    langMap.set(edge.node.name, { size: prev.size + edge.size, color: prev.color });
+    const prev = langMap.get(edge.node.name) || {
+      size: 0,
+      color: edge.node.color || "#E1141A",
+    };
+    langMap.set(edge.node.name, {
+      size: prev.size + edge.size,
+      color: prev.color,
+    });
   }
 }
 
@@ -93,9 +101,13 @@ const data = {
   stars,
   repos: u.repositories.totalCount,
   followers: u.followers.totalCount,
-  languages: [...langMap.entries()].map(([name, info]) => ({ name, size: info.size, color: info.color })).sort((a, b) => b.size - a.size),
-  calendar: u.contributionsCollection.contributionCalendar
+  languages: [...langMap.entries()]
+    .map(([name, info]) => ({ name, size: info.size, color: info.color }))
+    .sort((a, b) => b.size - a.size),
+  calendar: u.contributionsCollection.contributionCalendar,
 };
 
 await fs.writeFile(outPath, JSON.stringify(data, null, 2));
-console.log(`Saved GitHub data for ${config.username} to profile/data/github.json`);
+console.log(
+  `Saved GitHub data for ${config.username} to profile/data/github.json`,
+);

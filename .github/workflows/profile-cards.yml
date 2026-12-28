@@ -24,7 +24,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Fetch GitHub Data & DP Avatar
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
         run: node profile/fetch.mjs
       - name: Render SVG Cards & README
         run: node profile/render.mjs
