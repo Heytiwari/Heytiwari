@@ -1,14 +1,14 @@
 name: Update Profile Cards
 on:
   schedule:
-    - cron: '*/15 * * * *'   # Har 15 minute mein auto-update
+    - cron: "*/15 * * * *" # Har 15 minute mein auto-update
   workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
-      - 'profile/cards/**'
-      - 'profile/data/**'
-      - 'README.md'
+      - "profile/cards/**"
+      - "profile/data/**"
+      - "README.md"
 
 permissions:
   contents: write
@@ -20,11 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
       - run: npm install --no-audit --no-fund
       - name: Fetch GitHub Data & DP Avatar
         env:
-          GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GH_TOKEN || secrets.GITHUB_TOKEN }}
         run: node profile/fetch.mjs
       - name: Render SVG Cards & README
         run: node profile/render.mjs
